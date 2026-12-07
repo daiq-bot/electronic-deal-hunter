@@ -1,0 +1,3 @@
+# ElectronicDealHunter v0.7 runtime dependencies
+# Zero third-party PyPI packages required: pure Python 3.11+ / 3.12+ standard library only.
+# Container base image: python:3.12-slim

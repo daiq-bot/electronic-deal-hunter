@@ -1,0 +1,1 @@
+[{"id": "demo1", "title": "MacBook Pro Demo 16GB 512GB", "url": "https://example.invalid/demo1", "price": 600, "reference": 900, "basis": "合成测试数据，不是真实优惠", "condition": "used", "synthetic": true}, {"id": "demo2", "title": "MacBook Pro for parts", "url": "https://example.invalid/demo2", "price": 200, "reference": 900, "basis": "合成测试数据", "synthetic": true}]

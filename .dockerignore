@@ -1,0 +1,9 @@
+.env
+config.json
+data/
+.git/
+__pycache__/
+tests/
+
+inputs/
+*.txt

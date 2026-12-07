@@ -1,0 +1,75 @@
+{
+  "interval_seconds": 900,
+  "max_alerts": 15,
+  "sources": [
+    {
+      "type": "manual",
+      "enabled": true,
+      "path": "demo.json"
+    }
+  ],
+  "rules": [
+    {
+      "include": [
+        "macbook",
+        "ipad",
+        "iphone"
+      ],
+      "exclude": [
+        "\\bcase\\b",
+        "\\bcharger\\b",
+        "\\bskin\\b",
+        "\\bcable\\b"
+      ],
+      "min_price": 100,
+      "max_price": 900,
+      "min_discount": 20,
+      "sources": [
+        "Best Buy",
+        "PriceBuddy",
+        "Authorized input"
+      ]
+    },
+    {
+      "include": [
+        "\\brtx\\s*[345][0-9]{3}\\b",
+        "oled monitor",
+        "playstation 5",
+        "\\bps5\\b",
+        "camera"
+      ],
+      "exclude": [
+        "\\bstand\\b",
+        "\\bmount\\b",
+        "\\bcontroller\\b"
+      ],
+      "min_price": 75,
+      "max_price": 700,
+      "min_discount": 20,
+      "sources": [
+        "Best Buy",
+        "PriceBuddy",
+        "Authorized input"
+      ]
+    },
+    {
+      "include": [
+        "macbook",
+        "\\brtx\\s*[345][0-9]{3}\\b",
+        "oled monitor",
+        "playstation 5",
+        "\\bps5\\b"
+      ],
+      "exclude": [
+        "\\bcase\\b",
+        "\\bcharger\\b",
+        "\\bcontroller\\b"
+      ],
+      "min_price": 100,
+      "max_price": 400,
+      "sources": [
+        "eBay"
+      ]
+    }
+  ]
+}

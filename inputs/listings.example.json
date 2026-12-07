@@ -1,0 +1,23 @@
+{
+  "schema": "edh-listings-v1",
+  "listings": [
+    {
+      "id": "sample-1",
+      "title": "MacBook Pro 14 M4 16GB 512GB",
+      "description": "Synthetic schema example only",
+      "condition": "used_good",
+      "price": 600,
+      "shipping": 0,
+      "currency": "USD",
+      "url": "https://example.invalid/item",
+      "observed_at": "2000-01-01T00:00:00Z",
+      "kind": "fixed_price",
+      "availability": "in_stock",
+      "authorized": false,
+      "restricted": false,
+      "synthetic": true,
+      "evidence_ref": "example-only",
+      "allow_ai": false
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+services:
+  hunter:
+    build: .
+    container_name: dealhunter
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:8087:8087"
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - hunter_data:/app/data
+      - ./inputs:/app/inputs:ro
+    command: ["--live", "--serve", "run"]
+    mem_limit: 160m
+    pids_limit: 64
+    cpus: 0.5
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+volumes:
+  hunter_data:

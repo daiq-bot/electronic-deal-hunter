@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+config.json
+config.prod.json
+compose.prod.yaml
+data/
+*.sqlite
+*.db
+demo-report-*.html

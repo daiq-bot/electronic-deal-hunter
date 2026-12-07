@@ -1,0 +1,173 @@
+{
+  "interval_seconds": 900,
+  "max_alerts": 15,
+  "sources": [
+    {
+      "type": "pricebuddy",
+      "enabled": false,
+      "url": "http://host.docker.internal:8080",
+      "max_pages": 2
+    },
+    {
+      "type": "bestbuy",
+      "enabled": false,
+      "authorized": false,
+      "allow_telegram": false,
+      "categories": [
+        "abcat0400000"
+      ]
+    },
+    {
+      "type": "ebay",
+      "enabled": false,
+      "authorized": false,
+      "allow_telegram": false,
+      "queries": [
+        "MacBook Pro",
+        "RTX graphics card",
+        "OLED monitor",
+        "PlayStation 5"
+      ],
+      "limit": 50
+    },
+    {
+      "type": "feed",
+      "enabled": false,
+      "authorized": false,
+      "name": "my-authorized-feed",
+      "url": "https://example.invalid/rss"
+    },
+    {
+      "type": "manual",
+      "enabled": false,
+      "path": "/app/demo.json"
+    },
+    {
+      "type": "json",
+      "enabled": false,
+      "authorized": false,
+      "independent_data": false,
+      "allow_ai": false,
+      "name": "authorized-listings",
+      "url": "https://example.invalid/listings.json",
+      "max_age_hours": 24
+    }
+  ],
+  "rules": [
+    {
+      "include": [
+        "macbook",
+        "ipad",
+        "iphone"
+      ],
+      "exclude": [
+        "\\bcase\\b",
+        "\\bcharger\\b",
+        "\\bskin\\b",
+        "\\bcable\\b"
+      ],
+      "min_price": 100,
+      "max_price": 900,
+      "min_discount": 20,
+      "sources": [
+        "Best Buy",
+        "PriceBuddy",
+        "Authorized input"
+      ]
+    },
+    {
+      "include": [
+        "\\brtx\\s*[345][0-9]{3}\\b",
+        "oled monitor",
+        "playstation 5",
+        "\\bps5\\b",
+        "camera"
+      ],
+      "exclude": [
+        "\\bstand\\b",
+        "\\bmount\\b",
+        "\\bcontroller\\b"
+      ],
+      "min_price": 75,
+      "max_price": 700,
+      "min_discount": 20,
+      "sources": [
+        "Best Buy",
+        "PriceBuddy",
+        "Authorized input"
+      ]
+    },
+    {
+      "include": [
+        "macbook",
+        "\\brtx\\s*[345][0-9]{3}\\b",
+        "oled monitor",
+        "playstation 5",
+        "\\bps5\\b"
+      ],
+      "exclude": [
+        "\\bcase\\b",
+        "\\bcharger\\b",
+        "\\bcontroller\\b"
+      ],
+      "min_price": 100,
+      "max_price": 400,
+      "sources": [
+        "eBay"
+      ]
+    },
+    {
+      "include": [
+        "macbook",
+        "ipad",
+        "iphone",
+        "oled monitor",
+        "playstation 5",
+        "\\bps5\\b",
+        "\\brtx\\s*[345][0-9]{3}\\b"
+      ],
+      "exclude": [
+        "\\bcase\\b",
+        "\\bcharger\\b",
+        "\\bcontroller\\b"
+      ],
+      "allow_unknown_price": true,
+      "sources": [
+        "Feed:my-authorized-feed"
+      ]
+    },
+    {
+      "include": [
+        "macbook",
+        "rtx",
+        "playstation 5"
+      ],
+      "sources": [
+        "JSON:authorized-listings"
+      ],
+      "min_price": 100,
+      "max_price": 1000,
+      "min_discount": 20,
+      "require_valuation": true
+    }
+  ],
+  "valuation": {
+    "enabled": false,
+    "catalog": "/app/inputs/catalog.example.json",
+    "sales": "/app/inputs/sales.json",
+    "min_samples": 5,
+    "max_age_days": 90,
+    "allow_synthetic": false
+  },
+  "ai": {
+    "enabled": false,
+    "authorized": false,
+    "url": "https://example.invalid/v1",
+    "model": "YOUR_FREE_MODEL",
+    "max_per_scan": 5
+  },
+  "report": {
+    "enabled": false,
+    "path": "/app/data/latest-deals.html"
+  }
+}
